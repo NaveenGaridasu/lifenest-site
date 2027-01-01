@@ -32,10 +32,10 @@
 <main>
   <p class="brand">LifeNest</p>
 
-  <!-- Shown when the link carries a reminder. -->
+  <!-- Shown when the link carries something to add: a reminder, a bill, a note, or a few of them. -->
   <div id="ready" hidden>
-    <h1>Someone shared a reminder with you</h1>
-    <p>Open it in LifeNest to see it. Nothing is added until you tap Add.</p>
+    <h1>Someone shared this with you</h1>
+    <p>Open it in LifeNest to see what it is. Nothing is added until you tap Add.</p>
     <a id="open" class="button main" href="#">Open in LifeNest</a>
     <a class="button" href="https://play.google.com/store/apps/details?id=com.lifenesthq.app" rel="noopener noreferrer">Get LifeNest on Google Play</a>
     <p class="small">If nothing opens, get or update LifeNest from Google Play, then tap this link again.</p>
@@ -48,15 +48,15 @@
     <a class="button" href="https://play.google.com/store/apps/details?id=com.lifenesthq.app" rel="noopener noreferrer">Get LifeNest on Google Play</a>
   </div>
 
-  <p class="small">The reminder is inside this link. This page does not receive it.</p>
+  <p class="small">What they shared is inside this link. This page does not receive it.</p>
 </main>
 
 <script>
-  // The reminder is the part of the address after "#". Browsers never send that part to a website,
+  // What was shared is the part of the address after "#". Browsers never send that part to a website,
   // and this script sends nothing anywhere: it only builds the "Open in LifeNest" link.
   (function () {
     var packed = (window.location.hash || '').replace(/^#/, '');
-    // The shape LifeNest writes: a version number, the reminder, a six-character check. Letters,
+    // The shape LifeNest writes: a version number, what was shared, a six-character check. Letters,
     // digits, "-", "_" and two dots only, so nothing else can ever reach the link below.
     var looksRight = /^\d{1,4}\.[A-Za-z0-9_-]{1,1800}\.[A-Za-z0-9_-]{6}$/.test(packed) && packed.length <= 1800;
     if (!looksRight) return;
