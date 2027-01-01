@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing on this page may load from anywhere, or send anything anywhere. No scripts from other
+     sites, no fonts, no images, no tracking. The only script is the small one at the bottom. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Add to LifeNest</title>
+<style>
+  :root { color-scheme: light dark; --bg: #F5F4F1; --card: #FFFFFF; --text: #191919; --soft: #5E5E59; --line: rgba(25, 25, 25, 0.08); --ink: #191919; --on-ink: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121211; --card: #1D1D1B; --text: #F5F4F1; --soft: #B4B3AD; --line: rgba(255, 255, 255, 0.10); --ink: #F5F4F1; --on-ink: #191919; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px 24px 24px; }
+  .brand { margin: 0 0 20px; font-size: 15px; font-weight: 600; color: var(--soft); }
+  h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+  p { margin: 0 0 16px; color: var(--soft); }
+  .button { display: block; width: 100%; min-height: 52px; padding: 14px 20px; border-radius: 999px; border: 1px solid var(--line); text-align: center; text-decoration: none; font-weight: 600; color: var(--text); background: transparent; }
+  .button + .button { margin-top: 12px; }
+  .button.main { background: var(--ink); color: var(--on-ink); border-color: transparent; }
+  .button:focus-visible { outline: 3px solid var(--soft); outline-offset: 3px; }
+  .small { margin: 20px 0 0; font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">LifeNest</p>
+
+  <!-- Shown when the link carries a reminder. -->
+  <div id="ready" hidden>
+    <h1>Someone shared a reminder with you</h1>
+    <p>Open it in LifeNest to see it. Nothing is added until you tap Add.</p>
+    <a id="open" class="button main" href="#">Open in LifeNest</a>
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.lifenesthq.app" rel="noopener noreferrer">Get LifeNest on Google Play</a>
+    <p class="small">If nothing opens, get or update LifeNest from Google Play, then tap this link again.</p>
+  </div>
+
+  <!-- Shown when the link was cut off on the way, or opened without one. Also what people see with scripts turned off. -->
+  <div id="broken">
+    <h1>This link didn’t come through whole</h1>
+    <p>Ask them to send it again.</p>
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.lifenesthq.app" rel="noopener noreferrer">Get LifeNest on Google Play</a>
+  </div>
+
+  <p class="small">The reminder is inside this link. This page does not receive it.</p>
+</main>
+
+<script>
+  // The reminder is the part of the address after "#". Browsers never send that part to a website,
+  // and this script sends nothing anywhere: it only builds the "Open in LifeNest" link.
+  (function () {
+    var packed = (window.location.hash || '').replace(/^#/, '');
+    // The shape LifeNest writes: a version number, the reminder, a six-character check. Letters,
+    // digits, "-", "_" and two dots only, so nothing else can ever reach the link below.
+    var looksRight = /^\d{1,4}\.[A-Za-z0-9_-]{1,1800}\.[A-Za-z0-9_-]{6}$/.test(packed) && packed.length <= 1800;
+    if (!looksRight) return;
+    document.getElementById('open').setAttribute('href', 'lifenest://share/add?d=' + packed);
+    document.getElementById('broken').hidden = true;
+    document.getElementById('ready').hidden = false;
+  })();
+</script>
+</body>
+</html>
